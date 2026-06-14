@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - smartgold_data:/app/data
+    environment:
+      DATABASE_URL: sqlite:////app/data/smartgold.db
+
+volumes:
+  smartgold_data:
